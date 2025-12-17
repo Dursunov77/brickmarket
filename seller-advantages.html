@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrickMarket - Услуги</title>
+        <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Brick Market</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li>
+                    <a href="seller.html" class="active">For Seller ▼</a>
+                    <ul class="submenu">
+                        <li><a href="seller-advantages.html">Advantages & Prices</a></li>
+                        <li><a href="seller.html#faq">FAQ</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="buyer.html">For Buyer ▼</a>
+                    <ul class="submenu">
+                        <li><a href="buyer.html#advantages">Advantages</a></li>
+                        <li><a href="buyer.html#faq">FAQ</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <a href="seller.html" class="action-btn" data-type="primary">Publish</a>
+            <a href="buyer.html" class="action-btn" data-type="secondary">View</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Платные услуги и продвижение</h1>
+
+        <section class="price-calculator">
+            <h2>Рассчитать стоимость продвижения</h2>
+            <p>Выберите количество дней, чтобы увидеть стоимость услуги "Закрепление в ТОП".</p>
+            
+            <div class="form-group">
+                <label for="daysRange">Количество дней: <span id="daysDisplay" style="color: #d01012; font-size: 1.2em;">7</span></label>
+                <input type="range" id="daysRange" min="1" max="30" value="7" step="1">
+            </div>
+
+            <div class="grid-list" style="margin-top: 20px;">
+                <div class="card-item" style="border-color: #ffd700;">
+                    <h3>🔥 Закрепление в ТОП</h3>
+                    <p>Ваше объявление всегда первое в категории.</p>
+                    <p>Цена за день: <b>50 руб.</b></p>
+                    <div class="price-result">Итого: <span id="topPrice">350</span> руб.</div>
+                </div>
+                <div class="card-item">
+                    <h3>✨ Выделение цветом</h3>
+                    <p>Яркая рамка для привлечения внимания.</p>
+                    <p>Фиксированная цена: <b>100 руб.</b> (на весь срок)</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin-top: 50px;">
+            <h2>Зачем нужно продвижение?</h2>
+            <ul style="list-style: disc; padding-left: 20px; font-size: 18px; color: #333;">
+                <li style="margin-bottom: 10px;"><b>Скорость продажи:</b> Ускоряет сделку в среднем в 3 раза.</li>
+                <li style="margin-bottom: 10px;"><b>Охват:</b> Ваше объявление увидят 90% посетителей категории.</li>
+                <li style="margin-bottom: 10px;"><b>Доверие:</b> Премиум-объявления вызывают больше доверия у покупателей.</li>
+            </ul>
+        </section>
+
+        <section style="margin-top: 50px;">
+            <h2>Вопросы об оплате</h2>
+            <div class="faq-item">
+                <span class="faq-question">Могу ли я отменить услугу?</span>
+                <p>Нет, услуга активируется сразу после оплаты и действует выбранный срок.</p>
+            </div>
+            <div class="faq-item">
+                <span class="faq-question">Как оплатить?</span>
+                <p>Мы принимаем банковские карты и электронные кошельки.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="contacts.html">Contacts</a>
+            <a href="policy.html">Privacy Policy</a>
+        </nav>
+        <p>BrickMarket © 2023. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const rangeInput = document.getElementById('daysRange');
+        const daysDisplay = document.getElementById('daysDisplay');
+        const topPriceDisplay = document.getElementById('topPrice');
+        const pricePerDay = 50;
+
+        rangeInput.addEventListener('input', function() {
+            const days = this.value;
+            daysDisplay.textContent = days;
+            topPriceDisplay.textContent = days * pricePerDay;
+        });
+    </script>
+
+</body>
+</html>
